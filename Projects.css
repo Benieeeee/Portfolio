@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.projects-title {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 5rem;
+    color: #FAFFCB;
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 60px;
+    font-style: italic;
+    text-transform: uppercase;
+    text-shadow: 5px 5px 0px #F13E93, 10px 10px 0px #000;
+    transform: skewX(-10deg);
+}
+
+.projects-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto 50px auto;
+}
+
+/* Make each button act like a skewed box */
+.project-btn-wrapper {
+    position: relative;
+    width: 400px;
+    height: 110px;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+}
+
+.project-btn-shadow {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    transform: skewX(-15deg);
+    z-index: -1;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.project-btn-inner {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: #F13E93;
+    transform: skewX(-15deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 5px solid #000;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+}
+
+.project-btn-text {
+    transform: skewX(15deg); /* Counter skew to make the text completely upright! */
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 2.8rem;
+    color: #FAFFCB;
+    text-shadow: 3px 3px 0px #000;
+    font-style: italic;
+    text-transform: uppercase;
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    margin-bottom: 0;
+}
+
+.project-btn-desc {
+    transform: skewX(15deg); 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.15rem;
+    color: #000;
+    text-align: center;
+    font-weight: 700;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    margin-top: 0px;
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Add the Persona pop-out hover effect */
+.project-btn-wrapper:hover .project-btn-shadow {
+    top: 18px; 
+    left: 18px;
+    transform: skewX(-15deg) scale(1.05);
+}
+
+.project-btn-wrapper:hover .project-btn-inner {
+    background: #FAFFCB; /* Changes to Bright Yellow when hovered */
+    transform: skewX(-15deg) scale(1.05);
+}
+
+.project-btn-wrapper:hover .project-btn-text {
+    color: #F13E93; /* Text becomes Hot Pink */
+    text-shadow: 2px 2px 0px #000;
+    font-size: 2.3rem; /* Shrinks the title to make room securely */
+}
+
+.project-btn-wrapper:hover .project-btn-desc {
+    opacity: 1;
+    max-height: 50px;
+    margin-top: 4px; /* Unfurls smoothly below the title */
+}

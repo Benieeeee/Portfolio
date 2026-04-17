@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.about-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Signature Header Styling */
+.about-title {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 6rem;
+    color: #FAFFCB;
+    text-align: center;
+    margin-bottom: 50px;
+    font-style: italic;
+    text-transform: uppercase;
+    text-shadow: 6px 6px 0px #F13E93, 12px 12px 0px #000;
+    transform: skewX(-10deg);
+    letter-spacing: 2px;
+}
+
+/* Grid Layout for chunks of information */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px 40px;
+    margin-top: 40px;
+}
+
+/* Reusable Block Card */
+.about-card {
+    position: relative;
+    padding: 40px 50px;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    transform: skewX(-12deg);
+    z-index: -1;
+    border: 5px solid #F13E93;
+    box-shadow: 15px 15px 0px #000;
+}
+
+.card-bg.highlight {
+    background: #F13E93;
+    border-color: #000;
+    box-shadow: 15px 15px 0px #FAFFCB;
+}
+
+.card-bg.teal {
+    background: #FAFFCB;
+    border-color: #000;
+    box-shadow: 15px 15px 0px #F13E93;
+}
+
+/* Typography Inside Blocks */
+.about-card h2 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 3.5rem;
+    color: #FAFFCB;
+    text-transform: uppercase;
+    font-style: italic;
+    margin-bottom: 20px;
+    margin-left: 50px;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 #000;
+    transform: skewX(-10deg);
+}
+
+.card-bg.highlight~h2 {
+    color: #000;
+    text-shadow: 2px 2px 0 #FAFFCB;
+}
+
+.card-bg.teal~h2 {
+    color: #000;
+    text-shadow: 2px 2px 0 #F13E93;
+}
+
+.about-card p {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.card-bg.teal~p {
+    color: #000;
+    text-shadow: none;
+    font-weight: 700;
+}
+
+/* Specific styling for skills list */
+.skills-list {
+    list-style: none;
+    padding-left: 10px;
+    margin-bottom: 15px;
+}
+
+.skills-list li {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.skills-list li span {
+    font-family: Impact, sans-serif;
+    color: #FAFFCB;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    margin-right: 8px;
+    text-shadow: 2px 2px 0 #000;
+    font-weight: normal;
+}
+
+.card-bg.highlight~.skills-list li span {
+    color: #000;
+    text-shadow: 2px 2px 0 #FAFFCB;
+}
+
+/* Utility to make a block stretch across the whole grid */
+.span-2 {
+    grid-column: span 2;
+}
+
+.main-about {
+    max-width: 1000px;
+    margin: 0 auto;
+}

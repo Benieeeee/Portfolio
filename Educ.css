@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url(res/Background.png);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: optimizeQuality;
+    overflow-x: hidden;
+}
+
+.edu-page-title {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 5rem;
+    color: #FAFFCB;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-style: italic;
+    text-transform: uppercase;
+    text-shadow: 5px 5px 0px #F13E93, 10px 10px 0px #000;
+    transform: skewX(-10deg);
+}
+
+/* --- Education Showcase Carousel --- */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1600px;
+    height: 600px;
+    margin: 0 auto 50px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) skewX(-15deg);
+    width: 100px;
+    height: 250px;
+    background-color: #F891BB;
+    border: 6px solid #000;
+    color: #000;
+    font-family: Impact, sans-serif;
+    font-size: 5rem;
+    font-style: italic;
+    cursor: pointer;
+    z-index: 50;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn span {
+    transform: skewX(15deg);
+    line-height: 0;
+}
+
+.carousel-btn:hover {
+    background-color: #F13E93;
+    color: #FAFFCB;
+    transform: translateY(-50%) skewX(-15deg) scale(1.1);
+    width: 120px;
+}
+
+.prev-btn {
+    left: 40px;
+}
+
+.next-btn {
+    right: 40px;
+}
+
+/* Base Card -> Landscape style character select */
+.edu-card-wrapper {
+    position: absolute;
+    width: 700px;
+    height: 450px;
+    top: 50%;
+    left: 50%;
+    /* transform is handled dynamically by javascript */
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), left 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.5s ease;
+    cursor: pointer;
+}
+
+.edu-card-shadow {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 100%;
+    height: 100%;
+    background: #F891BB;
+    transform: skewX(-15deg);
+    z-index: -1;
+    transition: all 0.25s ease;
+}
+
+.edu-card-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    transform: skewX(-15deg);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 6px solid #000;
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.edu-photo {
+    position: absolute;
+    top: 0;
+    left: -15%;
+    width: 130%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 3rem;
+    color: #A0A0A0;
+    transform: skewX(15deg);
+    transition: opacity 0.2s ease;
+    background: #fff;
+}
+
+/* Character Selection Aesthetic: 
+Use object-fit: cover to completely fill the landscape card. 
+object-position ensures the top of the photo (faces) stays in frame! */
+.edu-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+}
+
+/* Fallback for empty text placeholders */
+.edu-photo:not(:has(img)) {
+    border: 4px dashed #ccc;
+    background: transparent;
+}
+
+.edu-details {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(241, 62, 147, 0.95);
+    /* Hot pink with slight transparency looks way better for overlays */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: top 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.edu-details-content {
+    transform: skewX(15deg);
+    text-align: center;
+    color: #FAFFCB;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-style: italic;
+    padding: 15px;
+}
+
+.edu-details h2 {
+    font-size: 3.5rem;
+    color: #000;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.edu-details p {
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 2px 2px 0px #000;
+    margin-bottom: 5px;
+}
+
+/* Interaction - only trigger hover if it's the active center card */
+.edu-card-wrapper.active:hover .edu-card-shadow {
+    top: 25px;
+    left: 25px;
+    transform: skewX(-15deg) scale(1.05);
+}
+
+.edu-card-wrapper.active:hover .edu-card-inner {
+    transform: skewX(-15deg) scale(1.05);
+}
+
+.edu-card-wrapper.active:hover .edu-details {
+    top: 0;
+}
